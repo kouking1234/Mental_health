@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#F6F6F3">
+<title>心理学から、心の安定に向き合う</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;600;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --bg:#F6F6F3;
+    --card:#FFFFFF;
+    --ink:#1E2433;
+    --ink-soft:#5B6275;
+    --indigo:#4B4F8C;
+    --indigo-deep:#383B6E;
+    --indigo-pale:#E9E9F2;
+    --clay:#C76B3C;
+    --clay-deep:#A8552C;
+    --clay-pale:#F7E6DA;
+    --rule:#E2E1DC;
+    --max:880px;
+  }
+  *{ box-sizing:border-box; }
+  html{ background:var(--bg); scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+    line-height:1.9;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2{ font-family:"Zen Old Mincho",serif; font-weight:700; margin:0; color:var(--ink); }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 24px; }
+
+  /* nav */
+  .nav{ padding:26px 0; }
+  .nav .wrap{ display:flex; justify-content:space-between; align-items:center; }
+  .wordmark{ font-family:"Zen Old Mincho",serif; font-weight:700; font-size:18px; letter-spacing:.04em; }
+
+  /* hero */
+  .hero{ padding:36px 0 8px; }
+  .eyebrow{
+    display:inline-block; font-size:13px; font-weight:700; letter-spacing:.1em;
+    color:var(--indigo-deep); margin-bottom:18px;
+  }
+  .hero h1{ font-size:clamp(30px,5.2vw,46px); line-height:1.45; margin-bottom:20px; }
+  .hero .lede{ color:var(--ink-soft); font-size:16px; max-width:520px; margin-bottom:8px; }
+
+  /* wave signature */
+  .wave-box{ margin:40px 0 6px; }
+  .wave-box svg{ width:100%; height:auto; display:block; }
+  .wave-caption{
+    display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-soft);
+    margin-top:10px; letter-spacing:.02em;
+  }
+  .wave-caption .l{ color:var(--clay-deep); font-weight:700; }
+  .wave-caption .r{ color:var(--indigo-deep); font-weight:700; }
+
+  /* sections */
+  section{ padding:54px 0; border-top:1px solid var(--rule); }
+  section:first-of-type{ border-top:none; }
+  .section-head{ margin-bottom:28px; }
+  .section-head .eyebrow{ margin-bottom:10px; }
+  section h2{ font-size:24px; line-height:1.5; }
+
+  /* philosophy */
+  .principles{ display:flex; flex-direction:column; gap:22px; }
+  .principle{ display:flex; gap:18px; align-items:flex-start; }
+  .principle .mark{
+    flex:none; width:30px; height:30px; border-radius:50%;
+    background:var(--indigo-pale); color:var(--indigo-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Zen Old Mincho",serif; font-weight:700; font-size:14px; margin-top:2px;
+  }
+  .principle h3{ font-size:16px; font-weight:700; margin:0 0 4px; }
+  .principle p{ margin:0; color:var(--ink-soft); font-size:14.8px; }
+
+  /* perspective sections */
+  .persp{ display:grid; grid-template-columns:1fr; gap:18px; }
+  .persp p{ margin:0 0 14px; color:var(--ink-soft); font-size:15.3px; }
+  .persp p:last-child{ margin-bottom:0; }
+  .note-small{
+    font-size:12.8px; color:var(--ink-soft); border-left:3px solid var(--rule);
+    padding-left:14px; margin-top:18px;
+  }
+
+  .tag-male .section-head .eyebrow{ color:var(--clay-deep); }
+  .tag-female .section-head .eyebrow{ color:var(--indigo-deep); }
+
+  /* support cards */
+  .support-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .support-card{
+    background:var(--card); border:1px solid var(--rule); border-radius:14px;
+    padding:22px 20px;
+  }
+  .support-card h3{ font-size:15.5px; font-weight:700; margin:0 0 8px; }
+  .support-card p{ margin:0; font-size:13.8px; color:var(--ink-soft); }
+
+  /* stats */
+  .stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .stat{ text-align:left; }
+  .stat .num{ font-family:"Zen Old Mincho",serif; font-size:30px; font-weight:700; color:var(--indigo-deep); }
+  .stat .label{ font-size:12.8px; color:var(--ink-soft); margin-top:4px; }
+
+  /* voice / testimonials */
+  .voice-disclosure{ font-size:12.5px; color:var(--ink-soft); margin:0 0 22px; }
+  .voice-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .voice-card{
+    background:var(--card); border:1px solid var(--rule); border-radius:14px;
+    padding:20px 18px;
+  }
+  .voice-top{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .voice-avatar{
+    flex:none; width:34px; height:34px; border-radius:50%;
+    background:var(--clay-pale); color:var(--clay-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Zen Old Mincho",serif; font-weight:700; font-size:14px;
+  }
+  .voice-meta{ font-size:12.8px; color:var(--ink-soft); font-weight:500; }
+  .voice-card p{ margin:0; font-size:13.8px; color:var(--ink-soft); }
+
+  footer{ padding:32px 0 56px; font-size:12.5px; color:var(--ink-soft); text-align:center; }
+
+  @media (max-width:640px){
+    .support-grid{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:1fr; gap:20px; }
+    .voice-grid{ grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="wrap">
+    <span class="wordmark">整える</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow">心理学から、心の安定に向き合う</span>
+    <h1>心の波に、<br>振られすぎない。</h1>
+    <p class="lede">ちょっとした不安や、人との関わり方のパターンに気づくだけで、心は驚くほど安定していきます。心理学の視点から、その整理をサポートします。</p>
+
+    <div class="wave-box">
+      <svg viewBox="0 0 800 120" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,60 L20,30 L40,85 L60,20 L80,90 L100,35 L120,70 L140,25 L160,80 L180,45
+                 C220,15 260,90 300,50
+                 C340,15 380,85 420,50
+                 C460,18 500,82 540,50
+                 C580,22 620,78 660,50
+                 C700,25 740,75 800,50"
+              fill="none" stroke="var(--clay)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M300,50 C340,15 380,85 420,50 C460,18 500,82 540,50 C580,22 620,78 660,50 C700,25 740,75 800,50"
+              fill="none" stroke="var(--indigo)" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="300" cy="50" r="5" fill="var(--indigo-deep)"/>
+      </svg>
+      <div class="wave-caption">
+        <span class="l">不安</span>
+        <span class="r">理解</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">PHILOSOPHY</span>
+      <h2>私たちが大切にしていること</h2>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <div class="mark">一</div>
+        <div>
+          <h3>感情ではなく、構造で考える</h3>
+          <p>不安な時ほど感情に引っ張られやすくなります。状況を一度構造として整理することで、見えなかった部分が見えてきます。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="mark">二</div>
+        <div>
+          <h3>うまくいかないことは、失敗ではなく情報として扱う</h3>
+          <p>思うようにいかない出来事は、自分がだめだというサインではなく、自分の状態を知るための材料になります。</p>
+        </div>
+      </div>
+      <div class="principle">
+        <div class="mark">三</div>
+        <div>
+          <h3>一人で抱え込まず、相談しながら進める</h3>
+          <p>一人で考え続けると、不安はどんどん大きくなります。話しながら整理することで、現実的な判断ができるようになります。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tag-male">
+    <div class="section-head">
+      <span class="eyebrow">男性側の視点</span>
+      <h2>なぜ、不安は大きくなりやすいのか</h2>
+    </div>
+    <div class="persp">
+      <p>状況がはっきりしないとき、不安はどんどん大きくなります。これは、まだ大丈夫だと思いたい気持ちが強いほど、あいまいな状況に振り回されやすくなるためです。</p>
+      <p>「このままで大丈夫なのか」「何か対策が必要なのか」がわからないまま考え続けると、些細な出来事の一つひとつが大きな意味を持つように感じられてしまいます。</p>
+      <p>大切なのは、感情的に揺れる前に、状況を整理して、現実的に何が起きているのかを見極めることです。</p>
+    </div>
+  </section>
+
+  <section class="tag-female">
+    <div class="section-head">
+      <span class="eyebrow">女性側の視点</span>
+      <h2>行動の裏にある「愛着」のパターン</h2>
+    </div>
+    <div class="persp">
+      <p>人には、それぞれ「愛着スタイル」と呼ばれる、人との関わり方や心の安定の保ち方に関する傾向があります。安心して人と関われる人もいれば、距離を置きやすい人、気持ちが揺れやすい人もいます。</p>
+      <p>このパターンに気づかずにいると、同じような場面で何度も同じように心が揺れてしまうことがあります。</p>
+      <p>自分の愛着パターンを理解することで、なぜそう感じるのかが分かり、心の状態を落ち着いて扱えるようになります。</p>
+      <p class="note-small">※ここでの「愛着」は、心理学における愛着理論の枠組みを指すものであり、医学的な診断を意味するものではありません。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">SUPPORT</span>
+      <h2>どんなサポートをしているか</h2>
+    </div>
+    <div class="support-grid">
+      <div class="support-card">
+        <h3>心理解説コンテンツ</h3>
+        <p>愛着理論や不安のメカニズムをもとに、心の状態を整理するための発信を行っています。</p>
+      </div>
+      <div class="support-card">
+        <h3>個別相談・コーチング</h3>
+        <p>具体的な状況をもとに、1対1で心の状態を整理し、次の行動を一緒に考えます。</p>
+      </div>
+      <div class="support-card">
+        <h3>診断・実践ツール</h3>
+        <p>自分の傾向を客観的に把握できる、簡単な診断ツールを提供しています。</p>
+      </div>
+      <div class="support-card">
+        <h3>継続サポート</h3>
+        <p>LINEでの日々の相談を通じて、状況の変化に合わせてサポートを続けます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">これまで</span>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="num">100名以上</div>
+        <div class="label">サポートしてきた人数</div>
+      </div>
+      <div class="stat">
+        <div class="num">2025年〜</div>
+        <div class="label">運営をスタート</div>
+      </div>
+      <div class="stat">
+        <div class="num">心理学</div>
+        <div class="label">アプローチの軸</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">VOICE</span>
+      <h2>お客様の声</h2>
+    </div>
+    <p class="voice-disclosure">※想定されるお客様の声（イメージ）です。具体的な体験談は、ご本人の許可を得たうえで今後追加していく予定です。</p>
+    <div class="voice-grid">
+      <div class="voice-card">
+        <div class="voice-top">
+          <div class="voice-avatar">A</div>
+          <div class="voice-meta">20代男性</div>
+        </div>
+        <p>考えすぎて夜眠れないことが多かったですが、不安の仕組みを理解してから、気持ちの切り替えが早くなりました。</p>
+      </div>
+      <div class="voice-card">
+        <div class="voice-top">
+          <div class="voice-avatar">B</div>
+          <div class="voice-meta">30代男性</div>
+        </div>
+        <p>自分の愛着パターンを知ったことで、人との距離感に悩むことが減りました。LINEで相談できるのも心強いです。</p>
+      </div>
+      <div class="voice-card">
+        <div class="voice-top">
+          <div class="voice-avatar">C</div>
+          <div class="voice-meta">40代男性</div>
+        </div>
+        <p>一人で抱え込んでいた状態から、話しながら整理する習慣がついて、心がだいぶ安定しました。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <span class="eyebrow">最後に</span>
+      <h2>まずは、知ることから</h2>
+    </div>
+    <div class="persp">
+      <p>不安や愛着のパターンは、誰にでもあるものです。それを否定するのではなく、理解して扱えるようになることが、心の安定につながります。</p>
+      <p>ご相談は、LINEで承っています。</p>
+    </div>
+  </section>
+
+  <footer>
+    本サイトは心理学の一般的な枠組みをもとにした個人のコーチング・情報発信です。医療・心理の専門的な診断や治療を目的とするものではありません。
+  </footer>
+
+</div>
+
+</body>
+</html>
